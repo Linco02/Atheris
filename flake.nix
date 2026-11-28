@@ -44,7 +44,10 @@
 
     qml-language-server.url = "github:cushycush/qml-language-server";
 
-    claude-code.url = "github:sadjow/claude-code-nix";
+    claude-code = {
+      url = "github:sadjow/claude-code-nix";
+      inputs.nixpkgs.follows = "claude-code";
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, quickshell, disko, nix-vscode-extensions, nur, sunshine, hyprland, nixvim, claude-code, ... }@inputs:

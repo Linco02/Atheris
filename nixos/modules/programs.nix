@@ -19,5 +19,10 @@
         thunar-media-tags-plugin
       ];
     };
+
+    localsend = {
+      enable = true;
+      openFirewall = true;   # порт 53317
+    };
   };
 }

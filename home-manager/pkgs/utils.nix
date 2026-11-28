@@ -72,5 +72,7 @@
 
     amdgpu_top
     unigine-superposition
+
+    claude-code
   ];
 }

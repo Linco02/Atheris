@@ -38,6 +38,5 @@
   # Редактори та IDE
   editors = with pkgs; [
     qtcreator
-    claude-code
   ];
 }

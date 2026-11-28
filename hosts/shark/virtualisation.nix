@@ -12,5 +12,6 @@
       };
     };
     spiceUSBRedirection.enable = true;
+    podman.enable = true;
   };
 }

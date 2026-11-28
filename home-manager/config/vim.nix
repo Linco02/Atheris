@@ -26,6 +26,7 @@ in
       ignorecase = true;     # Ігнорувати регістр при пошуку
       smartcase = true;      # Зважати на регістр, якщо є великі літери
       cursorline = true;     # Підсвічувати поточний рядок
+      sessionoptions = "blank,buffers,curdir,folds,help,tabpages,winsize,winpos,terminal,localoptions";
     };
 
     # Глобальна клавіша-лідер
@@ -33,6 +34,17 @@ in
 
     # Підключення та налаштування плагінів
     plugins = {
+      # Збереження сесії
+      auto-session = {
+        enable = true;
+        settings = {
+          auto_save = true;      # зберігати при виході
+          auto_restore = true;   # відновлювати при запуску `nvim` у цій директорії
+          # де сесії НЕ потрібні:
+          suppressed_dirs = [ "~/" "~/Downloads" "/" "/tmp" ];
+        };
+      };
+
       # Синтаксис та підсвічування
       treesitter = {
         enable = true;

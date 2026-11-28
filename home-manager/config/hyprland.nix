@@ -18,7 +18,7 @@
 
       # Monitor configuration
       monitor = 
-        if hostname == "shark" then ["DP-3, 2560x1440@179.84, 0x0, 1"]
+        if hostname == "shark" then ["DP-2, 2560x1440@179.84, 0x0, 1"]
         else [", preferred, auto, 1"];
 
       env = [

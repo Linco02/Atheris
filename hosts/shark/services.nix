@@ -20,8 +20,10 @@
     ollama = {
       enable = true;
       package = pkgs.ollama-rocm;
-      loadModels = ["llama3.1:8b" "qwen2.5-coder:14b"];
-      rocmOverrideGfx = "10.3.0";
+      models = "/mnt/disk1/ollama/models";
+      user = "ollama";
+      group = "ollama";
+      loadModels = ["qwen2.5-coder:14b" "gpt-oss:20b" "gemma4:12b" "qwen3-coder:30b"];
     };
 
     xserver.videoDrivers = [ "amdgpu" ];

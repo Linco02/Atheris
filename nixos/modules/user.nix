@@ -12,6 +12,8 @@
       "docker"
       "plugdev"
       "i2c"
+      "video"
+      "render"
     ];
     shell = pkgs.fish;
   };
