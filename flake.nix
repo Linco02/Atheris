@@ -4,13 +4,13 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.05";
     nur.url = "github:nix-community/NUR";
+    qml-language-server.url = "github:cushycush/qml-language-server";
+    hyprland.url = "github:hyprwm/Hyprland";
 
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    hyprland.url = "github:hyprwm/Hyprland";
 
     hyprland-plugins = {
       url = "github:hyprwm/hyprland-plugins";
@@ -42,12 +42,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    qml-language-server.url = "github:cushycush/qml-language-server";
-
     claude-code = {
       url = "github:sadjow/claude-code-nix";
-      inputs.nixpkgs.follows = "claude-code";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    openrgb
   };
 
   outputs = { self, nixpkgs, home-manager, quickshell, disko, nix-vscode-extensions, nur, sunshine, hyprland, nixvim, claude-code, ... }@inputs:
@@ -63,6 +63,7 @@
         config.allowUnfree = true;
         overlays = [
           inputs.nur.overlays.default
+          inputs.claude-code.overlays.default
           (final: prev: {
             quickshell = prev.quickshell.overrideAttrs (old: {
               buildInputs = old.buildInputs ++ [ final.qt6.qtmultimedia ];

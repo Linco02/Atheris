@@ -54,6 +54,8 @@ in
         };
       };
 
+      nvim-surround.enable = true;
+
       bufferline = {
         enable = true;
       };

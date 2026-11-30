@@ -51,5 +51,9 @@
     input_path  = '~/Atheris/assets/matugen/nvim.lua.mustache'
     output_path = '/tmp/atheris/nvim.lua'
     post_hook   = 'pkill -USR1 nvim'
+
+    [templates.obsidian]
+    input_path = "~/Atheris/assets/matugen/obsidian.mustache"
+    output_path = "~/Obsidian Vault/.obsidian/snippets/matugen.css"
   '';
 }

@@ -45,6 +45,7 @@
       # INPUT SETTINGS
       # ============================================================
       input = {
+        # kb_layout = "us,ua,cz";
         kb_layout = "us,ua";
         kb_options = "grp:alt_shift_toggle";
         follow_mouse = 1;
