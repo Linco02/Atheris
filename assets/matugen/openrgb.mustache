@@ -1,3 +1,28 @@
 #!/bin/sh
 sleep 1
-openrgb --mode static --color "{{colors.primary.default.hex_stripped}}"
+
+COLOR="{{colors.primary.default.hex_stripped}}"
+
+# Корекція кольору для RAM (ENE DRAM), у відсотках на кожен канал.
+# 100 = без змін. Якщо RAM, наприклад, занадто зеленувата — зменш RAM_G.
+RAM_R=20
+RAM_G=14
+RAM_B=100
+
+# Розбираємо HEX на R, G, B (0..255)
+r=$(printf '%d' "0x$(echo "$COLOR" | cut -c1-2)")
+g=$(printf '%d' "0x$(echo "$COLOR" | cut -c3-4)")
+b=$(printf '%d' "0x$(echo "$COLOR" | cut -c5-6)")
+
+# Множимо кожен канал на коефіцієнт і збираємо назад у HEX
+RAM_COLOR=$(printf '%02X%02X%02X' \
+  $((r * RAM_R / 100)) \
+  $((g * RAM_G / 100)) \
+  $((b * RAM_B / 100)))
+
+# 0,1 — RAM, 3 — материнка: режим direct; 2 — відеокарта: режим static
+openrgb \
+  -d 0 -m direct -c "$RAM_COLOR" \
+  -d 1 -m direct -c "$RAM_COLOR" \
+  -d 2 -m static -c "$COLOR" \
+  -d 3 -c "$COLOR"

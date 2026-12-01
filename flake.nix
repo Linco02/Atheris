@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.05";
+    nixpkgs-unstable.url = "github:nixos/nixpkgs?ref=nixos-unstable";
     nur.url = "github:nix-community/NUR";
     qml-language-server.url = "github:cushycush/qml-language-server";
     hyprland.url = "github:hyprwm/Hyprland";
@@ -46,8 +47,6 @@
       url = "github:sadjow/claude-code-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    openrgb
   };
 
   outputs = { self, nixpkgs, home-manager, quickshell, disko, nix-vscode-extensions, nur, sunshine, hyprland, nixvim, claude-code, ... }@inputs:
@@ -64,7 +63,17 @@
         overlays = [
           inputs.nur.overlays.default
           inputs.claude-code.overlays.default
-          (final: prev: {
+          (final: prev:
+            let
+              unstable = import inputs.nixpkgs-unstable {
+                system = defaultSystem;
+                config.allowUnfree = true;
+              };
+            in {
+            # OpenRGB з unstable (новіша версія), плагіни теж звідти — щоб версії збігалися
+            openrgb = unstable.openrgb;
+            openrgb-with-all-plugins = unstable.openrgb-with-all-plugins;
+
             quickshell = prev.quickshell.overrideAttrs (old: {
               buildInputs = old.buildInputs ++ [ final.qt6.qtmultimedia ];
               cmakeFlags = (old.cmakeFlags or []) ++ [ "-DQUICKSHELL_MULTIMEDIA=ON" ];
